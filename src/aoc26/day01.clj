@@ -3,7 +3,7 @@
    [aoc26.utils :refer [load-input]]
    [clojure.string :as str]))
 
-(def input (str/split-lines (load-input "01")))
+(def input (map parse-long (str/split-lines (load-input "01"))))
 
 (defn sort-by-frequency [counted-inputs]
   (into (sorted-map-by (fn [key1 key2]
@@ -12,9 +12,7 @@
         counted-inputs))
 
 (defn multipy-results [results]
-  (let [str-nums (keys results)
-        nums (map Integer/parseInt str-nums)]
-    (reduce * nums)))
+  (reduce * (keys results)))
 
 (defn part-one [input]
   (->> input
