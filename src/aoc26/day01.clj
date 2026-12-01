@@ -5,29 +5,19 @@
 
 (def input (map parse-long (str/split-lines (load-input "01"))))
 
-(defn sort-by-frequency [counted-inputs]
-  (into (sorted-map-by (fn [key1 key2]
-                         (compare [(get counted-inputs key2) key2]
-                                  [(get counted-inputs key1) key1])))
-        counted-inputs))
+(defn ranked [cmp input]
+  (->> input
+       frequencies
+       (sort-by (juxt val key) cmp)))
 
-(defn multipy-results [results]
-  (reduce * (keys results)))
+(defn product-of-top [n entries]
+  (transduce (comp (take n) (map key)) * 1 entries))
 
 (defn part-one [input]
-  (->> input
-       frequencies
-       sort-by-frequency
-       (take 3)
-       multipy-results))
+  (product-of-top 3 (ranked #(compare %2 %1) input)))
 
 (defn part-two [input]
-  (->> input
-       frequencies
-       sort-by-frequency
-       reverse
-       (take 3)
-       multipy-results))
+  (product-of-top 3 (ranked compare input)))
 
 (defn -main []
   (println "Part One:" (part-one input))
