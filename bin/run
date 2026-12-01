@@ -1,0 +1,7 @@
+#!/usr/bin/env bb
+
+(require '[babashka.tasks :as tasks])
+
+(def n (str "aoc26.day" (first *command-line-args*)))
+
+(tasks/clojure "-M" "-m" n)
