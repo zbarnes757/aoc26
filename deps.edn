@@ -1,4 +1,6 @@
 {:paths ["src" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.12.4"}}
  :aliases
- {:neil {:project {:name aoc26/aoc26}}}}
+ {:neil {:project {:name aoc26/aoc26}}
+  :kaocha {:extra-deps {lambdaisland/kaocha {:mvn/version "1.91.1392"}}
+           :main-opts ["-m" "kaocha.runner"]}}}
