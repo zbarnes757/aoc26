@@ -13,22 +13,13 @@
    "b" 5
    "v" 6})
 
-(def current-position (atom 1))
-
 (defn travel-waypoints [input]
-  (reset! current-position 1)
-  (reduce (fn [sum next-waypoint]
-            (let [next-position (get waypoints next-waypoint)]
-              (cond
-                (= next-position @current-position)
-                (+ sum 6)
-                (> next-position @current-position)
-                (let [new-sum (+ sum (- next-position @current-position))]
-                  (reset! current-position next-position)
-                  new-sum)
-                :else (let [new-sum (+ sum (- 6 @current-position) next-position)]
-                        (reset! current-position next-position)
-                        new-sum)))) 0 input))
+  (->> (cons 1 (map waypoints input))
+       (partition 2 1)
+       (map (fn [[from to]]
+              (let [d (mod (- to from) 6)]
+                (if (zero? d) 6 d))))
+       (reduce +)))
 
 (defn part-one [input]
   (travel-waypoints input))
