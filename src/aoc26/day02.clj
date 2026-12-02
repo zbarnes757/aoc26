@@ -36,9 +36,7 @@
 (defn part-two [input]
   (let [counts (frequencies input)]
     (reduce (fn [sum waypoint]
-              (if (contains? counts waypoint)
-                (+ sum (- (* 6 (get counts waypoint)) 1))
-                (- sum 1))) 1 ["r" "v" "b" "g" "y" "o"])))
+              (+ sum (- (* 6 (counts waypoint 0)) 1))) 1 (keys waypoints))))
 
 (defn -main []
   (println "Part One:" (part-one input))
